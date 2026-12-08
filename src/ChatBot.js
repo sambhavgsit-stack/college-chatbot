@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { api, streamChat, API_URL } from "./api";
+import { shrinkImage } from "./image";
 
 const WELCOME = { sender: "bot", text: "Hello! I am your College Assistant. Ask in English, हिंदी or Hinglish.", welcome: true };
 const SUGGESTIONS = ["When do the exams start?", "Fees kab tak jama karni hai?", "प्लेसमेंट के लिए क्या योग्यता है?"];
@@ -122,11 +123,10 @@ function ChatBot() {
     const file = event.target.files[0];
     event.target.value = "";
     if (!file) return;
-    if (file.size > 5 * 1024 * 1024) return setNotice("Please choose an image under 5 MB.");
     setReading(true);
     setNotice("");
     const body = new FormData();
-    body.append("image", file);
+    body.append("image", await shrinkImage(file));
     try {
       const { text } = await api("/ocr", { body });
       setAttachment({ name: file.name, text });

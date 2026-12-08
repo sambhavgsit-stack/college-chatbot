@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { api } from "./api";
+import { shrinkImage } from "./image";
 
 function QuickFAQ({ question, token, onAdded }) {
   const [open, setOpen] = useState(false);
@@ -171,7 +172,7 @@ function AdminPanel({ token, user, onToken }) {
     setLoading(true);
     notify("");
     const formData = new FormData();
-    formData.append("file", file);
+    formData.append("file", await shrinkImage(file, 3000));
     formData.append("downloadable", downloadable);
     try {
       notify((await api("/upload", { token, body: formData })).message);
