@@ -45,8 +45,7 @@ body {
   background-color: var(--navy);
   color: var(--text-primary);
   font-family: 'DM Sans', sans-serif;
-  height: 100vh;
-  overflow: hidden;
+  min-height: 100vh;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -202,6 +201,7 @@ body::before {
   padding: 0 20px;
   animation: fadeUp 0.4s ease;
   height: calc(100vh - 120px);
+  height: calc(100dvh - 120px);
   display: flex;
   flex-direction: column;
 }
@@ -237,7 +237,8 @@ body::before {
   border: 1px solid var(--navy-border);
   border-radius: 20px;
   padding: 24px;
-  height: 525px;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
   margin-bottom: 14px;
@@ -1029,4 +1030,49 @@ body::before {
 
 :root[data-theme="light"] .section-hint {
   background: rgba(0,0,0,0.02);
+}
+/* RAG chat additions */
+.message-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.attached-name, .slow-note { font-size: 12px; opacity: 0.8; margin-bottom: 4px; }
+.sources { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--navy-border); }
+.sources p { font-size: 11px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+.source-chip { margin: 0 6px 6px 0; padding: 4px 10px; font-size: 12px; border-radius: 8px; cursor: pointer; background: transparent; border: 1px solid var(--navy-border); color: var(--text-secondary); font-family: inherit; max-width: 100%; overflow-wrap: anywhere; }
+.source-chip[aria-expanded="true"] { border-color: var(--gold); color: var(--gold); }
+.source-snippet { font-size: 12px; color: var(--text-secondary); border-left: 3px solid var(--gold); padding-left: 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.message-actions { display: flex; gap: 4px; margin-top: 8px; }
+.message-actions button { background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 2px 6px; cursor: pointer; opacity: 0.65; }
+.message-actions button:hover, .message-actions button[aria-pressed="true"] { opacity: 1; border-color: var(--gold); }
+.suggestions { margin: 8px 0 0 42px; }
+.chat-status { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; }
+.chat-status button { background: none; border: none; color: inherit; cursor: pointer; margin-left: 6px; font-size: 14px; }
+.chat-input { min-width: 0; }
+.btn-icon { flex-shrink: 0; width: 46px; height: 46px; border-radius: 12px; background: var(--navy-card); border: 1px solid var(--navy-border); color: var(--text-secondary); cursor: pointer; font-size: 16px; }
+.btn-icon:hover { border-color: var(--gold); }
+.btn-icon.listening { background: var(--gold-dim); border-color: var(--danger); }
+.btn-lang { width: 40px; font-size: 12px; font-weight: 600; }
+.btn-new-chat { align-self: center; margin-top: 10px; background: none; border: none; color: var(--text-secondary); font-size: 12px; cursor: pointer; text-decoration: underline; }
+.admin-container { padding-bottom: 40px; }
+.admin-tabs { flex-wrap: wrap; }
+.admin-tab { min-width: 100px; }
+.knowledge-item { gap: 10px; }
+.knowledge-item-left { min-width: 0; }
+.knowledge-name { overflow-wrap: anywhere; }
+.knowledge-item-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.passage-text { font-size: 12px; color: var(--text-secondary); margin-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.list-title { margin: 20px 0 10px; font-size: 13px; color: var(--text-primary); }
+
+@media (max-width: 640px) {
+  .navbar { flex-wrap: wrap; gap: 8px; padding: 10px 14px; }
+  .navbar-brand span, .user-badge { display: none; }
+  .navbar-tabs { order: 3; width: 100%; justify-content: center; }
+  .chat-container { margin: 14px auto; padding: 0 12px; height: calc(100vh - 96px); height: calc(100dvh - 96px); }
+  .chat-header { margin-bottom: 12px; }
+  .chat-header h2 { font-size: 22px; }
+  .chat-box { padding: 14px; }
+  .message-bubble { max-width: 88%; }
+  .chat-input-area { gap: 6px; }
+  .btn-icon { width: 38px; }
+  .btn-lang { width: 32px; }
+  .chat-input, .btn-send { padding-left: 12px; padding-right: 12px; }
+  .knowledge-item { flex-direction: column; align-items: flex-start; }
 }

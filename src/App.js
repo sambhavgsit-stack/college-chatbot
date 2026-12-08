@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import Login from "./Login";
 import AdminPanel from "./AdminPanel";
+import ChatBot from "./ChatBot";
 import "./App.css";
 
 function useTheme() {
@@ -127,119 +128,6 @@ function ThemeDropdown({ theme, setTheme }) {
   );
 }
 
-function ChatBot() {
-  const [messages, setMessages] = useState([
-    { sender: "bot", text: "Hello! I am your College Assistant.", docs: [] }
-  ]);
-  const [input, setInput] = useState("");
-  const [loading, setLoading] = useState(false);
-  const chatEndRef = useRef(null);
-
-  useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, loading]);
-
-  async function sendMessage() {
-    if (input.trim() === "") return;
-    const userMessage = { sender: "user", text: input };
-    const updatedMessages = [...messages, userMessage];
-    setMessages(updatedMessages);
-    setInput("");
-    setLoading(true);
-
-    try {
-      const response = await fetch("https://college-chatbot-backend-77i2.onrender.com/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: input }),
-      });
-      const data = await response.json();
-      setMessages([...updatedMessages, {
-        sender: "bot",
-        text: data.reply,
-        docs: data.suggestedDocs || []
-      }]);
-    } catch (error) {
-      setMessages([...updatedMessages, {
-        sender: "bot",
-        text: "Sorry, something went wrong.",
-        docs: []
-      }]);
-    }
-    setLoading(false);
-  }
-
-  return (
-    <div className="chat-container">
-      <div className="chat-header">
-        <h2>College <span>Assistant</span></h2>
-        <p>Ask me anything about timetables, notices, T&P updates and more</p>
-      </div>
-
-      <div className="chat-box">
-        {messages.map((msg, index) => (
-          <div key={index} className={"message-wrapper " + msg.sender}>
-            {msg.sender === "bot" && <div className="bot-avatar">🎓</div>}
-            <div className={"message-bubble " + msg.sender}>
-              {msg.text.split('\n').map((line, i) => (
-                <span key={i}>
-                  {line}
-                  {i < msg.text.split('\n').length - 1 && <br />}
-                </span>
-              ))}
-              {msg.docs && msg.docs.length > 0 && (
-                <div className="doc-suggestions">
-                  <p>📎 You can also refer to:</p>
-                  {msg.docs.map((doc, i) => (
-                    <button
-                      key={i}
-                      className="doc-btn"
-                      onClick={() => window.open("https://college-chatbot-backend-77i2.onrender.com/download/" + doc.id)}
-                    >
-                      ⬇️ {doc.name}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        ))}
-        {loading && (
-          <div className="message-wrapper bot">
-            <div className="bot-avatar">🎓</div>
-            <div className="message-bubble bot">
-              <div className="typing-indicator">
-                <div className="typing-dot" />
-                <div className="typing-dot" />
-                <div className="typing-dot" />
-              </div>
-            </div>
-          </div>
-        )}
-        <div ref={chatEndRef} />
-      </div>
-
-      <div className="chat-input-area">
-        <input
-          className="chat-input"
-          type="text"
-          placeholder="Type your question..."
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && sendMessage()}
-        />
-        <button
-          className="btn-send"
-          onClick={sendMessage}
-          disabled={loading}
-        >
-          {loading ? "..." : "Send →"}
-        </button>
-      </div>
-    </div>
-  );
-}
-
 function App() {
   const [theme, setTheme] = useTheme();
   const [adminUser, setAdminUser] = useState(null);
@@ -254,6 +142,15 @@ function App() {
       setAdminToken(savedToken);
       setAdminUser(JSON.parse(savedUser));
     }
+  }, []);
+
+  useEffect(() => {
+    const expired = () => {
+      handleAdminLogout();
+      setShowAdminLogin(true);
+    };
+    window.addEventListener("session-expired", expired);
+    return () => window.removeEventListener("session-expired", expired);
   }, []);
 
   function handleAdminLogin(userData) {
@@ -283,34 +180,12 @@ function App() {
           🎓 <span>College Assistant</span>
         </div>
 
-        {/* Center — perfectly centered tabs */}
-        <div style={{
-          position: "absolute",
-          left: 0,
-          right: 0,
-          display: "flex",
-          justifyContent: "center",
-          pointerEvents: "none",
-        }}>
-          <div style={{ pointerEvents: "auto" }}>
-            <div className="navbar-tabs">
-              <button
-                className={"nav-tab" + (page === "chat" ? " active" : "")}
-                onClick={() => setPage("chat")}
-              >
-                💬 Student Chat
-              </button>
-              {adminUser && (
-                <button
-                  className={"nav-tab" + (page === "admin" ? " active" : "")}
-                  onClick={() => setPage("admin")}
-                >
-                  🔐 Admin Panel
-                </button>
-              )}
-            </div>
+        {adminUser && (
+          <div className="navbar-tabs">
+            <button className={"nav-tab" + (page === "chat" ? " active" : "")} onClick={() => setPage("chat")}>💬 Chat</button>
+            <button className={"nav-tab" + (page === "admin" ? " active" : "")} onClick={() => setPage("admin")}>🔐 Admin</button>
           </div>
-        </div>
+        )}
 
         {/* Right — Theme + Auth */}
         <div className="navbar-right">
@@ -328,7 +203,7 @@ function App() {
         </div>
       </nav>
 
-      {page === "chat" ? <ChatBot /> : <AdminPanel token={adminToken} />}
+      {page === "chat" ? <ChatBot /> : <AdminPanel token={adminToken} user={adminUser} onToken={t => { localStorage.setItem("token", t); setAdminToken(t); }} />}
     </div>
   );
 }

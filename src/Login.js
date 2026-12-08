@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { api } from "./api";
 
 function Login({ onLogin, onBack }) {
   const [email, setEmail] = useState("");
@@ -11,21 +12,12 @@ function Login({ onLogin, onBack }) {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch("https://college-chatbot-backend-77i2.onrender.com/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
-      const data = await res.json();
-      if (data.token) {
-        localStorage.setItem("token", data.token);
-        localStorage.setItem("user", JSON.stringify(data.user));
-        onLogin(data.user);
-      } else {
-        setError(data.error || "Login failed.");
-      }
+      const data = await api("/login", { json: { email, password } });
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data.user));
+      onLogin(data.user);
     } catch (err) {
-      setError("Cannot connect to server. Is backend running?");
+      setError(err.message);
     }
     setLoading(false);
   }
