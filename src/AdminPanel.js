@@ -88,7 +88,8 @@ function RetrievalTester({ token }) {
       {data && (
         <>
           <p className="section-hint" style={{ marginTop: "16px" }}>
-            {data.mode === "hybrid" ? "Hybrid search (meaning + keywords)" : "Keyword search only"} · {data.results.length} passage(s) · {data.tookMs} ms
+            {data.mode === "hybrid" ? "Hybrid search (meaning + keywords)" : "Keyword search only"}
+            {data.vectorDb && ` · vectors: ${data.vectorDb === "atlas" ? "Atlas Vector Search" : "in memory"}`} · {data.results.length} passage(s) · {data.tookMs} ms
           </p>
           {data.results.map((r, i) => (
             <div key={i} className="question-item">
