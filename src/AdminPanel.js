@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { api } from "./api";
 import { shrinkImage } from "./image";
+import { Upload, CircleHelp, Library, ChartColumn, Search, UserRound, CircleCheck, CloudUpload, FileText, Download, Inbox, Hourglass, Trash2, X } from "lucide-react";
 
 function QuickFAQ({ question, token, onAdded }) {
   const [open, setOpen] = useState(false);
@@ -24,7 +25,7 @@ function QuickFAQ({ question, token, onAdded }) {
     setLoading(false);
   }
 
-  if (done) return <div style={{ fontSize: "12px", color: "#6ee7b7", marginTop: "6px" }}>✅ Added to FAQ</div>;
+  if (done) return <div style={{ fontSize: "12px", color: "#6ee7b7", marginTop: "6px" }}><CircleCheck size={13} /> Added to FAQ</div>;
 
   return (
     <div>
@@ -54,8 +55,8 @@ function QuickFAQ({ question, token, onAdded }) {
 }
 
 const TABS = [
-  ["upload", "📄 Upload"], ["faq", "❓ FAQ"], ["knowledge", "📚 Knowledge"],
-  ["analytics", "📊 Analytics"], ["test", "🔍 Test RAG"], ["account", "👤 Account"],
+  ["upload", "Upload", Upload], ["faq", "FAQ", CircleHelp], ["knowledge", "Knowledge", Library],
+  ["analytics", "Analytics", ChartColumn], ["test", "Test RAG", Search], ["account", "Account", UserRound],
 ];
 
 function RetrievalTester({ token }) {
@@ -79,7 +80,7 @@ function RetrievalTester({ token }) {
 
   return (
     <div className="admin-card">
-      <h3>🔍 Test Retrieval</h3>
+      <h3>Test retrieval</h3>
       <p className="subtitle">See which passages the system finds for a question, before the AI writes an answer</p>
       <input className="admin-input" placeholder="e.g. hostel fee kitni hai" value={query}
         onChange={e => setQuery(e.target.value)} onKeyDown={e => e.key === "Enter" && run()} />
@@ -256,20 +257,20 @@ function AdminPanel({ token, user, onToken }) {
   return (
     <div className="admin-container">
       <div className="admin-header">
-        <h2>🔐 Admin Panel</h2>
+        <h2>Admin panel</h2>
         <p>Manage college knowledge base and monitor student activity</p>
       </div>
 
       <div className="admin-tabs">
-        {TABS.map(([id, label]) => (
-          <button key={id} className={"admin-tab" + (activeTab === id ? " active" : "")} onClick={() => openTab(id)}>{label}</button>
+        {TABS.map(([id, label, Icon]) => (
+          <button key={id} className={"admin-tab" + (activeTab === id ? " active" : "")} onClick={() => openTab(id)}><Icon size={15} strokeWidth={1.6} /> {label}</button>
         ))}
       </div>
 
       {message && (
         <div className={isError ? "error-box" : "success-banner"} role="status">
           <span style={{ flex: 1 }}>{message}</span>
-          <button onClick={() => notify("")} aria-label="Dismiss" style={{ background: "none", border: "none", color: "inherit", cursor: "pointer", fontSize: "16px" }}>×</button>
+          <button onClick={() => notify("")} aria-label="Dismiss" style={{ background: "none", border: "none", color: "inherit", cursor: "pointer", fontSize: "16px" }}><X size={16} /></button>
         </div>
       )}
 
@@ -278,7 +279,7 @@ function AdminPanel({ token, user, onToken }) {
 
       {activeTab === "upload" && (
         <div className="admin-card">
-          <h3>📄 Upload Document</h3>
+          <h3>Upload a document</h3>
           <p className="subtitle">Scanned PDFs and photos of notices are read with OCR (English and Hindi)</p>
 
           <div
@@ -287,7 +288,7 @@ function AdminPanel({ token, user, onToken }) {
             onDragOver={e => e.preventDefault()}
             onDrop={dropFile}
           >
-            <span className="upload-icon">☁️</span>
+            <span className="upload-icon"><CloudUpload size={34} strokeWidth={1.3} /></span>
             <p>{file ? file.name : "Click or drop a file here"}</p>
             <p style={{ fontSize: "11px", marginTop: "4px", color: "var(--text-dim)" }}>
               PDF, DOCX, TXT, PNG, JPG, WEBP · up to 10 MB
@@ -315,7 +316,7 @@ function AdminPanel({ token, user, onToken }) {
 
       {activeTab === "faq" && (
         <div className="admin-card">
-          <h3>❓ Add FAQ</h3>
+          <h3>Add an FAQ</h3>
           <p className="subtitle">Add frequently asked questions for instant student answers</p>
           <input
             type="text"
@@ -342,7 +343,7 @@ function AdminPanel({ token, user, onToken }) {
         <div className="admin-card">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
             <div>
-              <h3>📚 Knowledge Base</h3>
+              <h3>Knowledge base</h3>
               <p style={{ color: "var(--text-secondary)", fontSize: "13px", marginTop: "2px" }}>{knowledge.length} items</p>
             </div>
             <button className="btn-secondary" onClick={loadKnowledge}>Refresh</button>
@@ -350,14 +351,14 @@ function AdminPanel({ token, user, onToken }) {
 
           {knowledge.length === 0 ? (
             <div className="empty-state">
-              <span className="empty-icon">📭</span>
+              <span className="empty-icon"><Inbox size={34} strokeWidth={1.3} /></span>
               <p>Nothing uploaded yet. Add documents or FAQs to get started.</p>
             </div>
           ) : (
             knowledge.map(item => (
               <div key={item.id} className="knowledge-item">
                 <div className="knowledge-item-left">
-                  <div className="knowledge-icon">{item.type === "faq" ? "❓" : "📄"}</div>
+                  <div className="knowledge-icon">{item.type === "faq" ? <CircleHelp size={17} strokeWidth={1.6} /> : <FileText size={17} strokeWidth={1.6} />}</div>
                   <div>
                     <div className="knowledge-name">{item.name}</div>
                     <div className="knowledge-meta">
@@ -367,8 +368,8 @@ function AdminPanel({ token, user, onToken }) {
                   </div>
                 </div>
                 <div className="knowledge-item-right">
-                  {item.downloadable && <span className="badge badge-download">⬇️ Downloadable</span>}
-                  {item.canDelete && <button className="btn-logout" onClick={() => deleteItem(item)}>Delete</button>}
+                  {item.downloadable && <span className="badge badge-download"><Download size={11} /> Downloadable</span>}
+                  {item.canDelete && <button className="btn-logout" onClick={() => deleteItem(item)}><Trash2 size={13} strokeWidth={1.6} /> Delete</button>}
                 </div>
               </div>
             ))
@@ -380,7 +381,7 @@ function AdminPanel({ token, user, onToken }) {
         <div className="admin-card">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
             <div>
-              <h3>📊 Analytics</h3>
+              <h3>Analytics</h3>
               <p style={{ color: "var(--text-secondary)", fontSize: "13px", marginTop: "2px" }}>Student question insights</p>
             </div>
             <button className="btn-secondary" onClick={loadAnalytics}>Refresh</button>
@@ -388,7 +389,7 @@ function AdminPanel({ token, user, onToken }) {
 
           {loading && (
             <div className="empty-state">
-              <span className="empty-icon">⏳</span>
+              <span className="empty-icon"><Hourglass size={34} strokeWidth={1.3} /></span>
               <p>Loading analytics...</p>
             </div>
           )}
@@ -397,10 +398,10 @@ function AdminPanel({ token, user, onToken }) {
             <>
               <div className="stats-grid">
                 {[
-                  [analytics.totalQuestions, "Total Questions"],
+                  [analytics.totalQuestions, "Total questions"],
                   [analytics.unansweredCount, "Unanswered"],
-                  [`${analytics.helpful} / ${analytics.unhelpful}`, "👍 / 👎"],
-                  [analytics.averageLatencyMs ? `${(analytics.averageLatencyMs / 1000).toFixed(1)}s` : "–", "Avg. Response Time"],
+                  [`${analytics.helpful} / ${analytics.unhelpful}`, "Helpful / not helpful"],
+                  [analytics.averageLatencyMs ? `${(analytics.averageLatencyMs / 1000).toFixed(1)}s` : "–", "Average response time"],
                 ].map(([value, label]) => (
                   <div className="stat-card" key={label}>
                     <div className="stat-number">{value}</div>

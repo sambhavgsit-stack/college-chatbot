@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { api } from "./api";
+import { Mail, Lock, TriangleAlert, ArrowLeft } from "lucide-react";
+import Crest from "./Crest";
 
 function Login({ onLogin, onBack }) {
   const [email, setEmail] = useState("");
@@ -24,24 +26,17 @@ function Login({ onLogin, onBack }) {
 
   return (
     <div className="login-page">
-      <div className="login-bg-glow" />
       <div className="login-card">
         <div className="login-logo">
-          <div className="login-icon-wrapper">🎓</div>
-          <h1>Faculty Portal</h1>
+          <Crest size={58} />
+          <h1>Faculty portal</h1>
           <p>Sign in to manage college content</p>
         </div>
 
-        <div className="login-divider">
-          <div className="login-divider-line" />
-          <span>credentials</span>
-          <div className="login-divider-line" />
-        </div>
-
         <div className="form-group">
-          <label className="form-label">Email Address</label>
+          <label className="form-label">Email address</label>
           <div className="form-input-wrapper">
-            <span className="form-input-icon">✉️</span>
+            <span className="form-input-icon"><Mail size={16} strokeWidth={1.6} /></span>
             <input
               type="email"
               className="form-input"
@@ -56,7 +51,7 @@ function Login({ onLogin, onBack }) {
         <div className="form-group">
           <label className="form-label">Password</label>
           <div className="form-input-wrapper">
-            <span className="form-input-icon">🔒</span>
+            <span className="form-input-icon"><Lock size={16} strokeWidth={1.6} /></span>
             <input
               type="password"
               className="form-input"
@@ -70,18 +65,18 @@ function Login({ onLogin, onBack }) {
 
         {error && (
           <div className="error-box">
-            <span>⚠️</span>
+            <TriangleAlert size={16} strokeWidth={1.6} />
             <span>{error}</span>
           </div>
         )}
 
         <button className="btn-login" onClick={handleLogin} disabled={loading}>
-          {loading ? "Signing in..." : "Sign In →"}
+          {loading ? "Signing in..." : "Sign in"}
         </button>
 
         {onBack && (
           <button className="btn-back" onClick={onBack}>
-            ← Back to Student Chat
+            <ArrowLeft size={14} strokeWidth={1.6} /> Back to student chat
           </button>
         )}
       </div>

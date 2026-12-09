@@ -8,5 +8,5 @@ beforeAll(() => {
 test("shows the student chat without logging in", () => {
   render(<App />);
   expect(screen.getByPlaceholderText("Type your question...")).toBeInTheDocument();
-  expect(screen.getByText("🔐 Faculty Login")).toBeInTheDocument();
+  expect(screen.getByText("Faculty login")).toBeInTheDocument();
 });
