@@ -1,4 +1,6 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
+import { Sun, Moon, Monitor, MessageSquare, LayoutDashboard, LogOut, KeyRound } from "lucide-react";
+import Crest from "./Crest";
 import Login from "./Login";
 import AdminPanel from "./AdminPanel";
 import ChatBot from "./ChatBot";
@@ -30,100 +32,20 @@ function useTheme() {
   return [theme, setTheme];
 }
 
-function ThemeDropdown({ theme, setTheme }) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef(null);
+const THEMES = [
+  { value: "light", label: "Light theme", Icon: Sun },
+  { value: "auto", label: "Match device theme", Icon: Monitor },
+  { value: "dark", label: "Dark theme", Icon: Moon },
+];
 
-  useEffect(() => {
-    function handleClick(e) {
-      if (ref.current && !ref.current.contains(e.target)) setOpen(false);
-    }
-    document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
-  }, []);
-
-  const options = [
-    { value: "dark", label: "Dark", icon: "🌙" },
-    { value: "auto", label: "Auto", icon: "⚙️" },
-    { value: "light", label: "Light", icon: "☀️" },
-  ];
-
-  const current = options.find(o => o.value === theme);
-
+function ThemeSwitch({ theme, setTheme }) {
   return (
-    <div ref={ref} style={{ position: "relative" }}>
-      <button
-        onClick={() => setOpen(!open)}
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "6px",
-          padding: "7px 14px",
-          background: "var(--navy-card)",
-          border: "1px solid var(--navy-border)",
-          borderRadius: "20px",
-          color: "var(--text-secondary)",
-          fontSize: "13px",
-          cursor: "pointer",
-          fontFamily: "'DM Sans', sans-serif",
-          transition: "all 0.2s",
-        }}
-      >
-        <span>{current.icon}</span>
-        <span>{current.label}</span>
-        <span style={{ fontSize: "10px", opacity: 0.6 }}>{open ? "▲" : "▼"}</span>
-      </button>
-
-      {open && (
-        <div style={{
-          position: "absolute",
-          top: "calc(100% + 8px)",
-          right: 0,
-          background: "var(--navy-card)",
-          border: "1px solid var(--navy-border)",
-          borderRadius: "14px",
-          overflow: "hidden",
-          boxShadow: "var(--shadow)",
-          zIndex: 999,
-          minWidth: "130px",
-          animation: "fadeUp 0.15s ease",
-        }}>
-          {options.map(opt => (
-            <button
-              key={opt.value}
-              onClick={() => { setTheme(opt.value); setOpen(false); }}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "10px",
-                width: "100%",
-                padding: "11px 16px",
-                border: "none",
-                background: theme === opt.value ? "var(--gold-dim)" : "transparent",
-                color: theme === opt.value ? "var(--gold)" : "var(--text-secondary)",
-                fontSize: "13px",
-                cursor: "pointer",
-                fontFamily: "'DM Sans', sans-serif",
-                fontWeight: theme === opt.value ? "600" : "400",
-                transition: "all 0.15s",
-                textAlign: "left",
-              }}
-              onMouseEnter={e => {
-                if (theme !== opt.value) e.currentTarget.style.background = "var(--navy-border)";
-              }}
-              onMouseLeave={e => {
-                if (theme !== opt.value) e.currentTarget.style.background = "transparent";
-              }}
-            >
-              <span>{opt.icon}</span>
-              <span>{opt.label}</span>
-              {theme === opt.value && (
-                <span style={{ marginLeft: "auto", fontSize: "11px" }}>✓</span>
-              )}
-            </button>
-          ))}
-        </div>
-      )}
+    <div className="theme-switch" role="group" aria-label="Theme">
+      {THEMES.map(({ value, label, Icon }) => (
+        <button key={value} aria-label={label} title={label} aria-pressed={theme === value} onClick={() => setTheme(value)}>
+          <Icon size={15} strokeWidth={1.6} />
+        </button>
+      ))}
     </div>
   );
 }
@@ -177,27 +99,27 @@ function App() {
       <nav className="navbar">
         {/* Left — Brand */}
         <div className="navbar-brand">
-          🎓 <span>College Assistant</span>
+          <Crest size={30} /> <span>College Assistant</span>
         </div>
 
         {adminUser && (
           <div className="navbar-tabs">
-            <button className={"nav-tab" + (page === "chat" ? " active" : "")} onClick={() => setPage("chat")}>💬 Chat</button>
-            <button className={"nav-tab" + (page === "admin" ? " active" : "")} onClick={() => setPage("admin")}>🔐 Admin</button>
+            <button className={"nav-tab" + (page === "chat" ? " active" : "")} onClick={() => setPage("chat")}><MessageSquare size={15} strokeWidth={1.6} /> Chat</button>
+            <button className={"nav-tab" + (page === "admin" ? " active" : "")} onClick={() => setPage("admin")}><LayoutDashboard size={15} strokeWidth={1.6} /> Admin</button>
           </div>
         )}
 
         {/* Right — Theme + Auth */}
         <div className="navbar-right">
-          <ThemeDropdown theme={theme} setTheme={setTheme} />
+          <ThemeSwitch theme={theme} setTheme={setTheme} />
           {adminUser ? (
             <>
-              <div className="user-badge">👤 {adminUser.name}</div>
-              <button className="btn-logout" onClick={handleAdminLogout}>Logout</button>
+              <div className="user-badge">{adminUser.name}</div>
+              <button className="btn-logout" onClick={handleAdminLogout}><LogOut size={14} strokeWidth={1.6} /> Log out</button>
             </>
           ) : (
             <button className="btn-faculty-login" onClick={() => setShowAdminLogin(true)}>
-              🔐 Faculty Login
+              <KeyRound size={14} strokeWidth={1.6} /> Faculty login
             </button>
           )}
         </div>

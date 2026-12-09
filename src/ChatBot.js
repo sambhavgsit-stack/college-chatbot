@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { api, streamChat, API_URL } from "./api";
 import { shrinkImage } from "./image";
+import { Download, ThumbsUp, ThumbsDown, Volume2, Image as ImageIcon, Camera, Mic, SendHorizontal, X, SquarePen } from "lucide-react";
+import Crest from "./Crest";
 
 const WELCOME = { sender: "bot", text: "Hello! I am your College Assistant. Ask in English, हिंदी or Hinglish.", welcome: true };
 const SUGGESTIONS = ["When do the exams start?", "Fees kab tak jama karni hai?", "प्लेसमेंट के लिए क्या योग्यता है?"];
@@ -42,19 +44,19 @@ function BotExtras({ message, onFeedback }) {
       {message.sources?.length > 0 && <Sources sources={message.sources} />}
       {message.docs?.length > 0 && (
         <div className="doc-suggestions">
-          <p>📎 Download</p>
+          <p>Download</p>
           {message.docs.map(doc => (
             <button key={doc.id} className="doc-btn" onClick={() => window.open(`${API_URL}/download/${doc.id}`, "_blank", "noopener")}>
-              ⬇️ {doc.name}
+              <Download size={13} strokeWidth={1.6} /> {doc.name}
             </button>
           ))}
         </div>
       )}
       {message.questionId && (
         <div className="message-actions">
-          <button aria-label="Helpful" aria-pressed={message.feedback === 1} onClick={() => onFeedback(1)}>👍</button>
-          <button aria-label="Not helpful" aria-pressed={message.feedback === -1} onClick={() => onFeedback(-1)}>👎</button>
-          {"speechSynthesis" in window && <button aria-label="Read aloud" onClick={speak}>🔊</button>}
+          <button aria-label="Helpful" aria-pressed={message.feedback === 1} onClick={() => onFeedback(1)}><ThumbsUp size={15} strokeWidth={1.6} /></button>
+          <button aria-label="Not helpful" aria-pressed={message.feedback === -1} onClick={() => onFeedback(-1)}><ThumbsDown size={15} strokeWidth={1.6} /></button>
+          {"speechSynthesis" in window && <button aria-label="Read aloud" onClick={speak}><Volume2 size={15} strokeWidth={1.6} /></button>}
         </div>
       )}
     </>
@@ -159,16 +161,16 @@ function ChatBot() {
   return (
     <div className="chat-container">
       <div className="chat-header">
-        <h2>College <span>Assistant</span></h2>
+        <h2>How can I help you today?</h2>
         <p>Ask about timetables, notices, fees, placements and more</p>
       </div>
 
       <div className="chat-box" ref={boxRef} aria-live="polite">
         {messages.map((msg, index) => (
           <div key={index} className={"message-wrapper " + msg.sender}>
-            {msg.sender === "bot" && <div className="bot-avatar">🎓</div>}
+            {msg.sender === "bot" && <div className="bot-avatar"><Crest size={20} /></div>}
             <div className={"message-bubble " + msg.sender}>
-              {msg.file && <div className="attached-name">🖼️ {msg.file}</div>}
+              {msg.file && <div className="attached-name"><ImageIcon size={13} strokeWidth={1.6} /> {msg.file}</div>}
               <div className="message-text">{msg.text}</div>
               {msg.sender === "bot" && <BotExtras message={msg} onFeedback={v => sendFeedback(index, v)} />}
             </div>
@@ -176,7 +178,7 @@ function ChatBot() {
         ))}
         {waiting && (
           <div className="message-wrapper bot">
-            <div className="bot-avatar">🎓</div>
+            <div className="bot-avatar"><Crest size={20} /></div>
             <div className="message-bubble bot">
               <div className="typing-indicator"><div className="typing-dot" /><div className="typing-dot" /><div className="typing-dot" /></div>
               {slow && <div className="slow-note">Waking up the server, this can take a minute…</div>}
@@ -195,8 +197,8 @@ function ChatBot() {
           {reading && <span>Reading your image…</span>}
           {attachment && (
             <span>
-              🖼️ {attachment.name} attached
-              <button onClick={() => setAttachment(null)} aria-label="Remove image">×</button>
+              <ImageIcon size={13} strokeWidth={1.6} /> {attachment.name} attached
+              <button onClick={() => setAttachment(null)} aria-label="Remove image"><X size={13} /></button>
             </span>
           )}
           {notice && <span role="alert">{notice}</span>}
@@ -204,11 +206,11 @@ function ChatBot() {
       )}
 
       <div className="chat-input-area">
-        <button className="btn-icon" onClick={() => fileRef.current.click()} disabled={reading} aria-label="Attach a photo of a notice" title="Attach a photo of a notice">📷</button>
+        <button className="btn-icon" onClick={() => fileRef.current.click()} disabled={reading} aria-label="Attach a photo of a notice" title="Attach a photo of a notice"><Camera size={18} strokeWidth={1.6} /></button>
         <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp" onChange={attachImage} hidden />
         {SpeechRecognition && (
           <>
-            <button className={"btn-icon" + (listening ? " listening" : "")} onClick={toggleVoice} aria-label="Speak your question" title="Speak your question">🎤</button>
+            <button className={"btn-icon" + (listening ? " listening" : "")} onClick={toggleVoice} aria-label="Speak your question" title="Speak your question"><Mic size={18} strokeWidth={1.6} /></button>
             <button className="btn-icon btn-lang" onClick={() => setVoiceLang(voiceLang === "en-IN" ? "hi-IN" : "en-IN")} title="Voice language">
               {voiceLang === "en-IN" ? "EN" : "हि"}
             </button>
@@ -223,11 +225,11 @@ function ChatBot() {
           onChange={e => setInput(e.target.value)}
           onKeyDown={e => e.key === "Enter" && !e.nativeEvent.isComposing && sendMessage()}
         />
-        <button className="btn-send" onClick={() => sendMessage()} disabled={loading || reading}>{loading ? "..." : "Send →"}</button>
+        <button className="btn-send" onClick={() => sendMessage()} disabled={loading || reading}><SendHorizontal size={18} strokeWidth={1.6} /><span>{loading ? "Sending" : "Send"}</span></button>
       </div>
 
       {messages.length > 1 && (
-        <button className="btn-new-chat" disabled={loading} onClick={() => { setMessages([WELCOME]); setAttachment(null); }}>Start a new chat</button>
+        <button className="btn-new-chat" disabled={loading} onClick={() => { setMessages([WELCOME]); setAttachment(null); }}><SquarePen size={13} strokeWidth={1.6} /> Start a new chat</button>
       )}
     </div>
   );
