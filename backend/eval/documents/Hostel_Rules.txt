@@ -1,0 +1,12 @@
+Demo Institute of Technology (fictional sample data for evaluation)
+Hostel Rules
+
+Hostel accommodation costs Rs 28,000 per year, excluding the mess. The mess charge is Rs 3,200 per month.
+
+Residents must return to the hostel by 9:30 PM. Entry after this time needs written permission from the warden.
+
+Ragging in any form is a punishable offence and leads to immediate expulsion from the hostel. Complaints can be sent to the Anti Ragging Committee.
+
+Visitors are allowed in the common room only, between 4 PM and 6 PM on Sundays.
+
+Electric heaters, induction cookers and irons are not allowed in rooms.

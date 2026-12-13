@@ -1,0 +1,12 @@
+Demo Institute of Technology (fictional sample data for evaluation)
+Training and Placement Policy
+
+Students are eligible for campus placements with a CGPA of 6.5 or higher and no active backlog.
+
+Registration with the Training and Placement cell opens in the sixth semester. Students must upload a one page resume.
+
+A student who has accepted an offer may appear for one more company only if its package is at least 1.5 times higher.
+
+Missing a scheduled interview without notice bars the student from the next two placement drives.
+
+Pre placement training in aptitude, coding and communication runs every Saturday during the seventh semester.

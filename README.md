@@ -1,18 +1,32 @@
-# Campus Assistant (frontend)
+# College Assistant
 
-React app for a multilingual college assistant with RAG and OCR.
-Backend, architecture and project guide: https://github.com/sambhavgsit-stack/college-chatbot-backend
+A multilingual (English, Hindi, Hinglish) campus assistant built on Retrieval-Augmented Generation:
+OCR for scanned notices and photos, hybrid BM25 + vector retrieval, and cited answers from official documents.
 
-## Features
-- Student chat without login: English, Hindi, Hinglish, streamed answers with sources
-- Attach a photo of a notice (OCR), speak a question, hear the answer (browser support varies)
-- Admin panel: upload (including scans), FAQ, delete, analytics, retrieval tester, accounts
-- Dark, light and auto themes; works on phones
+Live app: https://college-chatbot-tan.vercel.app
+
+| Folder | What it is | Deployed on |
+|---|---|---|
+| [`frontend/`](frontend/) | React 19 student chat and faculty admin panel | Vercel (Root Directory `frontend`) |
+| [`backend/`](backend/) | Node.js 22 and Express 5 API, RAG engine, OCR | Render (Root Directory `backend`) |
+
+The architecture, evaluation results and viva notes are in [`backend/docs/PROJECT_GUIDE.md`](backend/docs/PROJECT_GUIDE.md).
 
 ## Run locally
+
 ```bash
+# backend (needs a MongoDB URI and a Groq API key in backend/.env)
+cd backend
+cp .env.example .env
 npm install
-cp .env.example .env    # points to a local backend
-npm start
+npm start            # http://localhost:5001
+npm test
+
+# frontend (new terminal)
+cd frontend
+cp .env.example .env # points to the local backend
+npm install
+npm start            # http://localhost:3000
 ```
-Without `REACT_APP_API_URL` the app uses the deployed Render backend.
+
+Never commit `.env` files. Real passwords and API keys live only in the Render and Vercel settings.

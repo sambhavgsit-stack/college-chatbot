@@ -1,0 +1,10 @@
+Demo Institute of Technology (fictional sample data for evaluation)
+Central Library Guide
+
+The library is open from 8 AM to 8 PM on working days and from 10 AM to 4 PM on Saturdays. It is closed on Sundays.
+
+Undergraduate students may borrow up to 4 books for 14 days. A book can be renewed once if nobody has reserved it.
+
+The overdue fine is Rs 2 per book per day. A lost book must be replaced or paid for at twice its price.
+
+IEEE Xplore and NPTEL resources are available from any computer on the campus network.

@@ -1,0 +1,10 @@
+Demo Institute of Technology (fictional sample data for evaluation)
+Academic Calendar
+
+Classes for the even semester commence on 1 February 2027.
+
+The first mid semester test is from 8 to 10 March 2027 and the second from 12 to 14 April 2027.
+
+The annual cultural festival Spandan is held on 19 and 20 February 2027.
+
+Summer vacation runs from 1 June to 15 July 2027.
